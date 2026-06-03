@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flyora NEET Mock Test Sanctuary | Magical Clinical Assessment</title>
+  <meta name="description" content="Immersive NEET examination portal by Flyora Study Abroad. Designed by medical students and doctors. Test your skills, unlock diagnostic case studies, and navigate your future.">
+  
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ECG Grid Background Animators -->
+  <div class="bg-pulse-lines">
+    <div class="ecg-grid"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="header-nav">
+    <div class="nav-container">
+      <a href="#" class="nav-brand">
+        <img src="assets/flyora_logo_transparent.png" alt="Flyora Study Abroad" class="logo-img">
+        <div class="brand-text">
+          <span>Flyora</span>
+          <span class="brand-subtext">NEET Sanctuary</span>
+        </div>
+      </a>
+      
+      <ul class="nav-links" id="main-nav-links">
+        <li class="active"><a href="#home" onclick="showView('home')">Home</a></li>
+        <li><a href="#test-center" onclick="showView('test-center')">Test Center</a></li>
+        <li><a href="#practical-lab" onclick="showView('practical-lab')">Practical Lab</a></li>
+      </ul>
+      
+      <div class="nav-btn-container">
+        <button id="header-login-btn" class="btn-primary" onclick="openLoginModal()">
+          <i class="fas fa-sign-in-alt"></i> Enter Sanctuary
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrapper">
+
+    <!-- HOME VIEW SECTION -->
+    <section id="home" class="view-section active">
+      
+      <!-- Hero Grid -->
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h1>Transcend Your NEET Prep With Magical Clinical Precision</h1>
+          <p>
+            Welcome to the evaluation sanctuary created in collaboration with medical students studying in India & abroad, and doctors. Prepare for the NEET exam with high-yield mock assessments, review your scores, and sharpen your skills with real patient diagnostic labs.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="showView('test-center')">
+              Begin Assessment <i class="fas fa-magic" style="margin-left: 0.3rem;"></i>
+            </button>
+            <button class="btn-secondary" onclick="document.getElementById('webinar-card-anchor').scrollIntoView({behavior: 'smooth'})">
+              Explore Webinar <i class="fas fa-chevron-down" style="margin-left: 0.3rem;"></i>
+            </button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="magic-seal"></div>
+          <img src="assets/flyora_logo_transparent.png" alt="Flyora Logo Centered" class="seal-logo">
+        </div>
+      </div>
+
+      <!-- About Section & Info Cards -->
+      <div class="intro-container">
+        <h2 class="section-title">Forged by Clinical Experts</h2>
+        <p class="section-subtitle">
+          This portal has been developed by medical students and practicing doctors in India and abroad. We have structured assessments to pinpoint your strengths and address clinical weak zones.
+        </p>
+        
+        <div class="intro-grid">
+          <div class="glass-card intro-card">
+            <div class="card-icon-container">
+              <i class="fas fa-stethoscope"></i>
+            </div>
+            <h3>Expert Curated Content</h3>
+            <p>Every MCQ is modeled after high-yield NEET trends, reviewing core physiology, organic chemical pathways, and diagnostic physics.</p>
+          </div>
+          
+          <div class="glass-card intro-card">
+            <div class="card-icon-container">
+              <i class="fas fa-user-md"></i>
+            </div>
+            <h3>Practical Diagnostics Lab</h3>
+            <p>Scoring below 75% unlocks the Sanctuary's laboratory, granting you hands-on interaction with real clinical case studies and ECG panels.</p>
+          </div>
+          
+          <div class="glass-card intro-card">
+            <div class="card-icon-container">
+              <i class="fas fa-globe-americas"></i>
+            </div>
+            <h3>Flyora Study Abroad</h3>
+            <p>Fliora is a global study abroad consultancy helping Indian and Kerala students secure admissions in top medical colleges worldwide.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Webinar Wide Advertisement Banner -->
+      <div class="webinar-banner-card" id="webinar-card-anchor">
+        <div class="webinar-grid">
+          <div class="webinar-thumbnail-wrapper">
+            <span class="webinar-badge">Free Webinar</span>
+            <img src="assets/webinar_thumbnail.png" alt="After NEET Webinar Banner" class="webinar-img">
+          </div>
+          
+          <div class="webinar-content">
+            <span class="consultancy-badge">Global Education Pathfinders</span>
+            <h3>After NEET: Navigating Your Medical Future</h3>
+            <div class="webinar-meta">
+              <span><i class="far fa-calendar-alt"></i> June 28, 2026</span>
+              <span><i class="far fa-clock"></i> 6:00 PM IST</span>
+            </div>
+            <p>
+              Struggling to make decisions about your path after NEET? Join expert doctors and academic consultants from Flyora Study Abroad. Understand admission guidelines, compare medical education in India vs. foreign institutes, and make strategic choices about your medical career.
+            </p>
+            
+            <div id="webinar-form-wrapper" style="margin-top: 1rem;">
+              <form id="webinar-register-form" style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                <div class="input-glow-wrapper" style="flex: 1; min-width: 180px;">
+                  <i class="fas fa-user" style="left: 0.8rem;"></i>
+                  <input type="text" id="webinar-name" placeholder="Full Name" required style="padding: 0.6rem 0.8rem 0.6rem 2.2rem; font-size: 0.9rem;">
+                </div>
+                <div class="input-glow-wrapper" style="flex: 1; min-width: 180px;">
+                  <i class="fas fa-mobile-alt" style="left: 0.8rem;"></i>
+                  <input type="tel" id="webinar-phone" placeholder="Mobile Number" required style="padding: 0.6rem 0.8rem 0.6rem 2.2rem; font-size: 0.9rem;">
+                </div>
+                <button type="submit" class="btn-primary" style="padding: 0.6rem 1.2rem;">
+                  Reserve Seat <i class="fas fa-check"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TEST CENTER VIEW SECTION -->
+    <section id="test-center" class="view-section">
+      <div class="section-header">
+        <h2 class="section-title">NEET Examination Sanctuary</h2>
+        <p class="section-subtitle">Select an evaluation board. All tests are timed and record scoring metrics to determine eligibility for practical studies.</p>
+      </div>
+      <div class="tests-grid" id="tests-grid-container">
+        <!-- Rendered dynamically by js/app.js -->
+      </div>
+    </section>
+
+    <!-- TEST RUNNER VIEW SECTION -->
+    <section id="test-runner-view" class="view-section">
+      <div class="test-runner-header">
+        <div class="test-runner-title">
+          <h2 id="runner-test-title">Examination Panel</h2>
+        </div>
+        <div class="test-runner-timer" id="runner-timer-card">
+          <i class="far fa-clock"></i>
+          <span id="runner-timer-countdown">05:00</span>
+        </div>
+      </div>
+      
+      <div class="test-grid-layout">
+        <!-- Left Question Panel -->
+        <div class="glass-card question-card-container">
+          <div class="question-nav-header">
+            <span id="runner-question-num">Question 1 of 5</span>
+            <span style="color: var(--accent-teal);"><i class="fas fa-shield-virus"></i> NEET Prep Level</span>
+          </div>
+          
+          <div class="question-text" id="runner-question-text">
+            Loading question...
+          </div>
+          
+          <div class="options-list" id="runner-options-container">
+            <!-- Rendered by js/app.js -->
+          </div>
+          
+          <div class="runner-navigation-actions">
+            <button class="btn-secondary" id="runner-prev-btn" onclick="advanceQuestion(-1)">
+              <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <button class="btn-primary" id="runner-next-btn" onclick="advanceQuestion(1)">
+              Next <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Right Navigation Matrix -->
+        <div class="glass-card test-matrix-card">
+          <h4>Question Matrix</h4>
+          <div class="matrix-grid" id="runner-matrix-grid">
+            <!-- Rendered by js/app.js -->
+          </div>
+          <div class="matrix-legend">
+            <div class="legend-item">
+              <div class="legend-indicator"></div>
+              <span>Unanswered</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-indicator active"></div>
+              <span>Active Question</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-indicator answered"></div>
+              <span>Answered</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEST RESULTS VIEW SECTION -->
+    <section id="test-results-view" class="view-section">
+      <div class="glass-card result-container">
+        <div class="result-celebration">🩺</div>
+        
+        <!-- Printable Certificate Header with Logo -->
+        <div style="display:flex; justify-content:center; align-items:center; gap: 0.5rem; margin-bottom: 1rem;">
+          <img src="assets/flyora_logo_transparent.png" alt="Flyora Study Abroad" style="height: 32px; border-radius: 4px;">
+          <span style="font-family: var(--font-display); font-weight:700; font-size:0.9rem; color:var(--text-secondary); text-transform:uppercase; letter-spacing:1px;">Flyora Evaluation Certificate</span>
+        </div>
+
+        <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 2.2rem; color: white;">Evaluation Completed!</h2>
+        
+        <div class="score-radial-progress" id="results-progress-dial">
+          <div class="score-value-text" id="results-score-value">
+            0%
+            <span class="score-label-text">0/5 Correct</span>
+          </div>
+        </div>
+        
+        <div id="results-badge-panel" class="result-badge-panel">
+          <!-- Filled by js/app.js -->
+        </div>
+        
+        <div class="result-advice-box" id="results-details-box">
+          <!-- Filled by js/app.js -->
+        </div>
+        
+        <div class="result-actions">
+          <button class="btn-secondary" onclick="showView('test-center')">
+            Retake Exam <i class="fas fa-undo"></i>
+          </button>
+          <button class="btn-primary" id="results-action-redirect">
+            Proceed to Diagnostics <i class="fas fa-heartbeat"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICAL LAB VIEW SECTION -->
+    <section id="practical-lab" class="view-section">
+      <!-- Unlocked dynamically by js/app.js -->
+      <div id="practical-lab-view"></div>
+    </section>
+
+    <!-- ADMIN PORTAL VIEW SECTION -->
+    <section id="admin-panel" class="view-section">
+      <div class="section-header" style="position: relative;">
+        <h2 class="section-title">Admin Alchemy Portal</h2>
+        <button class="btn-secondary" style="position: absolute; right: 0; top: 0; padding: 0.4rem 1rem; border-color: #ef4444; color: #f87171;" onclick="lockAdminGateway()">
+          Hide Portal <i class="fas fa-lock"></i>
+        </button>
+        <p class="section-subtitle">Manage examination worksheets, evaluate captured student profiles, and monitor simulated email dispatches.</p>
+      </div>
+      
+      <div class="admin-layout">
+        <!-- Left: File Upload & Mock Test Creator -->
+        <div class="glass-card admin-upload-card">
+          <h3 style="font-family: var(--font-display); font-weight: 700; color: white;"><i class="fas fa-magic" style="color: var(--accent-gold); margin-right: 0.5rem;"></i> Question Sheet Alchemist</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Upload exam question archives (PDF, DOCX, PPTX). The alchemical parser will extract core topics and deploy a new test.
+          </p>
+          
+          <div id="admin-upload-form-body" style="display: flex; flex-direction: column; gap: 1.2rem;">
+            <div class="form-group">
+              <label for="admin-test-title">Mock Test Title</label>
+              <div class="input-glow-wrapper">
+                <i class="fas fa-file-signature"></i>
+                <input type="text" id="admin-test-title" placeholder="e.g. Physiology Capsule or Physics Optics">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Upload Question File</label>
+              <div class="upload-zone-wrapper">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h4 style="font-size: 1rem; color: white; margin-bottom: 0.3rem;">Drag & Drop or Click to Browse</h4>
+                <p>Supports PDF, DOC, PPT files</p>
+                <input type="file" id="admin-file-input" accept=".pdf,.doc,.docx,.ppt,.pptx">
+              </div>
+            </div>
+            
+            <div class="file-indicator-row" id="file-indicator-row">
+              <span><i class="far fa-file-pdf"></i> <span id="selected-file-name">filename.pdf</span></span>
+              <button class="file-remove-btn" onclick="document.getElementById('admin-file-input').value=''; document.getElementById('file-indicator-row').classList.remove('active');"><i class="fas fa-trash-alt"></i></button>
+            </div>
+            
+            <button class="btn-primary" style="margin-top: 0.5rem;" onclick="startDocumentAlchemy()">
+              Synthesize Mock Test <i class="fas fa-cog fa-spin" style="display: none; margin-left: 0.3rem;"></i>
+            </button>
+          </div>
+          
+          <!-- Cauldron Loading Scanner -->
+          <div class="magic-loading-overlay" id="admin-alchemy-loader">
+            <div class="magic-cauldron-spinner"></div>
+            <h4 style="font-family: var(--font-display); font-weight: 700; color: white; margin-top: 1rem;">Synthesizing Question Elixirs</h4>
+            <p class="magic-status-log" id="alchemy-log-details">Scanning file sectors...</p>
+          </div>
+        </div>
+        
+        <!-- Right: Leads Database & Outbox Monitor -->
+        <div class="glass-card admin-leads-card">
+          <div class="card-title-row">
+            <h3 style="font-family: var(--font-display); font-weight: 700; color: white;"><i class="fas fa-users-cog" style="color: var(--accent-teal); margin-right: 0.5rem;"></i> Candidate Leads</h3>
+            <button class="btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.8rem;" onclick="exportLeadsToCSV()">
+              Export CSV <i class="fas fa-download" style="margin-left: 0.25rem;"></i>
+            </button>
+          </div>
+          
+          <div class="search-bar-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" id="leads-search-input" placeholder="Search mobile..." oninput="handleLeadsSearch()">
+          </div>
+          
+          <div class="table-responsive-container">
+            <table class="leads-data-table">
+              <thead>
+                <tr>
+                  <th>Phone Number</th>
+                  <th>Activity Date</th>
+                  <th>Last Interaction</th>
+                  <th>Score/Status</th>
+                </tr>
+              </thead>
+              <tbody id="leads-table-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Outbox Email log -->
+          <h4 style="font-family: var(--font-display); font-size: 1rem; color: white; margin-top: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-envelope-open-text" style="color: var(--accent-teal);"></i> Owner Email Outbox Log: <span style="font-size: 0.75rem; color: var(--text-muted);">flyoraedu@gmail.com</span>
+          </h4>
+          <div class="simulated-outbox-box" id="simulated-outbox-logs">
+            <!-- Outbox logs dynamically updated -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Login Modal Overlay -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-content-wrapper">
+      <button class="modal-close-btn" onclick="closeLoginModal()"><i class="fas fa-times"></i></button>
+      <img src="assets/flyora_logo_transparent.png" alt="Flyora Logo Modal" class="modal-logo">
+      <h2>Enter Sanctuary</h2>
+      <p>Please log in with your mobile number to unlock our evaluation tests and secure email logs for Flyora's global admissions.</p>
+      
+      <form id="mobile-login-form">
+        <div class="form-group">
+          <label for="student-phone">Mobile Number</label>
+          <div class="input-glow-wrapper">
+            <i class="fas fa-phone-alt"></i>
+            <input type="tel" id="student-phone" placeholder="e.g. +91 9876543210" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 0.8rem;">
+          Unlock Sanctuary <i class="fas fa-unlock" style="margin-left: 0.3rem;"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Instructions Modal Overlay -->
+  <div class="modal-overlay" id="instructions-modal">
+    <div class="modal-content-wrapper" style="max-width: 520px; text-align: left;">
+      <button class="modal-close-btn" onclick="closeInstructionsModal()"><i class="fas fa-times"></i></button>
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <i class="fas fa-file-medical" style="font-size: 3rem; color: var(--accent-teal); text-shadow: 0 0 15px rgba(0, 242, 254, 0.3);"></i>
+        <h2 style="margin-top: 0.5rem;" id="instructions-test-title">Evaluation Guidelines</h2>
+      </div>
+      
+      <div style="background: rgba(4, 8, 18, 0.4); padding: 1.2rem; border-radius: 10px; border: 1px solid rgba(0, 242, 254, 0.15); margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-secondary);">
+        <h4 style="color: white; margin-bottom: 0.6rem; font-family: var(--font-display);"><i class="fas fa-info-circle" style="color: var(--accent-teal);"></i> NTA NEET Marking Scheme:</h4>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.4rem; padding-left: 0.2rem; margin: 0;">
+          <li><i class="fas fa-plus-circle" style="color: #10b981;"></i> <strong>+4 Marks</strong> for each correct diagnosis.</li>
+          <li><i class="fas fa-minus-circle" style="color: #ef4444;"></i> <strong>-1 Mark</strong> for each incorrect diagnosis (Negative Marking).</li>
+          <li><i class="far fa-circle" style="color: var(--text-muted);"></i> <strong>0 Marks</strong> for unanswered questions.</li>
+        </ul>
+      </div>
+      
+      <div style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.8rem;">
+        <p style="margin-bottom: 0.6rem;">⏱️ <strong>Evaluation Duration:</strong> <span id="instructions-duration">5</span> Minutes</p>
+        <p style="margin-bottom: 0.6rem;">📃 <strong>Total Questions:</strong> <span id="instructions-qcount">5</span> MCQ Questions</p>
+        <p style="margin: 0;">⚠️ <strong>Important:</strong> Do not refresh or exit the page while the evaluation is running, or your current session marks will be forfeit.</p>
+      </div>
+      
+      <button class="btn-primary" id="instructions-start-btn" style="width: 100%; justify-content: center; padding: 0.8rem;">
+        Begin Examination (Cast Spell) <i class="fas fa-magic" style="margin-left: 0.3rem;"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <img src="assets/flyora_logo_transparent.png" alt="Flyora Footer Logo" class="footer-logo" style="border-radius: 4px;">
+        <div>
+          <span style="display:block; color: white; font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Flyora Study Abroad</span>
+          <span>© 2026. Made by medical students & doctors. All rights reserved.</span>
+        </div>
+      </div>
+      
+      <div class="footer-right" id="footer-nav-links">
+        <a onclick="showView('home')">Home</a>
+        <a onclick="showView('test-center')">Test Center</a>
+        <a onclick="showView('practical-lab')">Practical Lab</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
